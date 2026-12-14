@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Caveat:wght@500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Bengali:wght@400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <a class="skip" href="#work">Skip to experience</a>
+  <a class="skip" href="#experience">Skip to experience</a>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="out" viewBox="0 0 12 12"><path d="M4 2.5h5.5V8M9.5 2.5 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol>
@@ -30,21 +31,24 @@
   <header class="site-header">
     <a class="mark" href="#top" aria-label="Ayush Singhania, back to top">ayush<span>.</span></a>
     <nav aria-label="Sections">
-      <a href="#work">Experience</a>
-      <a href="#projects">Builds</a>
       <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Builds</a>
       <a href="#contact">Contact<svg class="out"><use href="#out"/></svg></a>
     </nav>
   </header>
+
+  <div class="progress" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 
   <main id="top">
     <!-- HERO -->
     <section class="hero">
       <div class="hero-text">
         <p class="clock"><span class="sun" aria-hidden="true"></span><span data-clock>Bengaluru, India</span></p>
-        <h1 class="greet"><span data-greeting>Hello!</span> I'm <span class="me">Ayush<svg class="scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>.</h1>
+        <h1 class="greet"><span data-greeting>Hello!</span> I'm <span class="me">Ayush<svg class="scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>.</h1>
         <p class="hero-sub">A generalist operator in the Founder's Office.</p>
-        <p class="hero-body">At <a class="inline" href="https://www.ycombinator.com/companies/streak-2">Streak <span class="yc">YC W22</span></a> and the <a class="inline" href="https://www.nationalfinanceolympiad.com">National Finance Olympiad</a>, I build systems, relationships and communities from scratch, then run them at scale.</p>
+        <p class="hero-body">At the <a class="inline" href="https://www.nationalfinanceolympiad.com">National Finance Olympiad</a> (<a class="inline yc" href="https://www.ycombinator.com/companies/national-finance-olympiad">YC W22</a>), I build systems, relationships and communities from scratch, then run them at scale.</p>
         <div class="hero-actions">
           <a class="btn" href="#work">See the work</a>
           <span class="divider" aria-hidden="true"></span>
@@ -68,7 +72,7 @@
                 <dt>How we'll know</dt><dd><i style="width:66%"></i></dd>
               </dl>
             </div>
-            <p class="hat-line">I write PRDs, coordinate feature builds and own the WebEngage integration at NFO.</p>
+            <p class="hat-line">I write PRDs, lead sprints and set up analytics to see how people use each feature.</p>
           </article>
 
           <article class="hat" style="--c: var(--gtm)" data-mode="gtm">
@@ -79,17 +83,17 @@
               <div style="--w:56%"><span>Engage</span></div>
               <div style="--w:38%"><span>Retain</span></div>
             </div>
-            <p class="hat-line">I own funnel mapping and engagement journeys at NFO, and waitlist outreach at Streak.</p>
+            <p class="hat-line">I reach out to people on the waitlist, map where users drop off and build campaigns to bring them back.</p>
           </article>
 
           <article class="hat" style="--c: var(--ops)" data-mode="ops">
             <header><span class="dot"></span>Partnerships &amp; ops</header>
             <div class="artifact deal" aria-hidden="true">
-              <p class="deal-fig">₹3Cr+</p>
-              <p class="deal-cap">CSR project I'm leading this FY</p>
-              <ul><li>Nuvama</li><li>Oxford University Press</li><li>Motilal Oswal</li></ul>
+              <p class="deal-fig">B2B</p>
+              <p class="deal-cap">Partnerships and growth</p>
+              <ul><li>Publishing</li><li>CSR</li><li>Financial education</li></ul>
             </div>
-            <p class="hat-line">I built NFO's CSR revenue vertical from scratch and run its B2B partnerships.</p>
+            <p class="hat-line">I negotiate B2B deals and run the programmes we build together, from financial literacy workshops to CSR projects.</p>
           </article>
 
           <article class="hat" style="--c: var(--design)" data-mode="design">
@@ -98,7 +102,7 @@
               <span class="glyph" lang="hi">सहेज</span>
               <div class="chips"><i style="background:#1d1b22"></i><i style="background:#3b3550"></i><i style="background:#b3a6ee"></i><i style="background:#f3ebdd"></i></div>
             </div>
-            <p class="hat-line">I design in Figma and Canva, including the interface for my own app, Sahej.</p>
+            <p class="hat-line">I design product interfaces in Figma and create campaign visuals with Canva and AI.</p>
           </article>
 
           <article class="hat" style="--c: var(--build)" data-mode="build">
@@ -107,7 +111,7 @@
     marks = claude.read(sheet)
     save(sheet.roll_no, marks)
 <s># thousands a day</s></pre>
-            <p class="hat-line">I built a Claude OCR pipeline that processes thousands of NFO answer sheets daily.</p>
+            <p class="hat-line">My side projects start with everyday problems. At work, I’ve automated cold outreach and built an OCR pipeline to read answer sheets.</p>
           </article>
 
           <article class="hat" style="--c: var(--community)" data-mode="community">
@@ -115,7 +119,7 @@
             <div class="artifact people" aria-hidden="true">
               <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
             </div>
-            <p class="hat-line">I've managed 5+ interns, hired across teams and ran a finance community on Discord.</p>
+            <p class="hat-line">I’ve hired across teams, managed 5+ interns and brought people together through a finance community on Discord.</p>
           </article>
         </div>
         <div class="deck-controls">
@@ -138,16 +142,18 @@
         <button type="button" class="chip" aria-pressed="false" data-lens="build" style="--c: var(--build)"><span class="dot"></span>Build</button>
         <button type="button" class="chip" aria-pressed="false" data-lens="community" style="--c: var(--community)"><span class="dot"></span>People &amp; community</button>
       </div>
-      <p class="lens-status" data-lens-status aria-live="polite"></p>
     </div>
 
     <!-- FLAGSHIP -->
     <section class="block" aria-labelledby="flag-title">
       <h2 id="flag-title" class="block-title"><span class="asterisk" aria-hidden="true">✳</span>Flagship work</h2>
-      <div class="flagship">
+      <div class="flagship mosaic">
         <article class="case case-lead" data-modes="ops gtm" style="--c: var(--ops)">
-          <p class="case-kind">Built from scratch at NFO</p>
-          <h3>A CSR revenue vertical</h3>
+          <p class="case-kind">About 2 years in partnerships</p>
+          <h3>B2B Partnerships and Growth</h3>
+          <p>I work with schools, publishers and financial institutions to bring financial education to more people. I’ve worked on a joint publication with Oxford University Press, a financial literacy programme for students with Karur Vysya Bank, investor awareness initiatives with Mirae Asset Mutual Fund, and webinars and workshops with Motilal Oswal.</p>
+          <h4>CSR partnerships</h4>
+          <p>I built our CSR business from scratch. I run projects from the first partner conversation through delivery, working with partners including Nuvama Group and Nomura Holdings.</p>
           <dl class="figures">
             <div><dt>₹80L+</dt><dd>project run end to end last FY</dd></div>
             <div><dt>₹3Cr+</dt><dd>project I'm leading this FY</dd></div>
@@ -156,41 +162,93 @@
           <ul class="tags"><li style="--c: var(--ops)">Partnerships &amp; ops</li><li style="--c: var(--gtm)">Growth &amp; GTM</li></ul>
         </article>
 
-        <article class="case" data-modes="ops gtm" style="--c: var(--gtm)">
-          <p class="case-kind">About 2 years</p>
-          <h3>B2B and institutional partnerships</h3>
-          <p>Schools and institutions first, corporate partners over the last year, including a publications partnership with Oxford University Press and collaborated webinars with Motilal Oswal. I recovered a deal after a budget misalignment, expanded a client's CSR budget through add-on pitching, and handled an exclusivity dispute with a large fintech brand.</p>
+        <article class="case tile-partners" data-modes="ops gtm" style="--c: var(--gtm)">
+          <p class="case-kind">Brands I've built programmes with</p>
+          <ul class="logos">
+            <li data-logo="oxford-university-press" data-name="Oxford University Press"><a class="logo-link" href="https://global.oup.com/" target="_blank" rel="noopener"><span class="logo-name">Oxford University Press</span><small>Joint publication</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="karur-vysya-bank" data-name="Karur Vysya Bank"><a class="logo-link" href="https://www.kvb.bank.in/" target="_blank" rel="noopener"><span class="logo-name">Karur Vysya Bank</span><small>Student programme</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="mirae-asset" data-name="Mirae Asset Mutual Fund"><a class="logo-link" href="https://www.miraeassetmf.co.in/" target="_blank" rel="noopener"><span class="logo-name">Mirae Asset Mutual Fund</span><small>Investor awareness</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="motilal-oswal" data-name="Motilal Oswal"><a class="logo-link" href="https://www.motilaloswal.com/" target="_blank" rel="noopener"><span class="logo-name">Motilal Oswal</span><small>Webinars and workshops</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="nuvama" data-name="Nuvama Group"><a class="logo-link" href="https://www.nuvama.com/" target="_blank" rel="noopener"><span class="logo-name">Nuvama Group</span><small>CSR partner</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="nomura" data-name="Nomura Holdings"><a class="logo-link" href="https://www.nomuraholdings.com/" target="_blank" rel="noopener"><span class="logo-name">Nomura Holdings</span><small>CSR partner</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+          </ul>
         </article>
 
-        <article class="case" data-modes="product gtm" style="--c: var(--product)">
+        <article class="case tile-deal" data-modes="ops gtm" style="--c: var(--design)">
+          <p class="case-kind">Account growth</p>
+          <h3>Negotiation and expansion</h3>
+          <p>I brought a deal back on track when the budgets didn’t line up, grew a client’s CSR budget by pitching additional work, and handled an exclusivity dispute with a fintech partner.</p>
+          <ul class="steps" aria-hidden="true">
+            <li><span>Budgets didn't line up</span><b>back on track</b></li>
+            <li><span>Client's CSR budget</span><b>grown</b></li>
+            <li><span>Exclusivity dispute</span><b>handled</b></li>
+          </ul>
+        </article>
+
+        <article class="case tile-life" data-modes="product gtm" style="--c: var(--product)">
           <p class="case-kind">Owned end to end</p>
           <h3>Lifecycle and retention marketing</h3>
-          <p>I own the WebEngage integration, funnel mapping and engagement journeys at NFO, positioned as India's financial literacy brand for all ages.</p>
+          <p>I own the WebEngage integration, funnel mapping and engagement journeys that drive acquisition, retention and revenue at NFO. Every journey sits inside the brand we're building: India's financial literacy brand for all ages.</p>
+          <div class="funnel mini-funnel" aria-hidden="true">
+            <div style="--w:100%"><span>Acquire</span></div>
+            <div style="--w:80%"><span>Activate</span></div>
+            <div style="--w:60%"><span>Engage</span></div>
+            <div style="--w:42%"><span>Retain</span></div>
+          </div>
         </article>
 
-        <article class="case" data-modes="build ops" style="--c: var(--build)">
+        <article class="case tile-ai" data-modes="build ops" style="--c: var(--build)">
           <p class="case-kind">Thousands of sheets a day</p>
           <h3>AI-led operations</h3>
           <p>I built and scaled a Claude OCR pipeline that processes thousands of NFO answer sheets daily, and an AI Event Planning Agent on Make.com that tied 1st (88/100) at the Make x Airtribe AI Agents Hackathon.</p>
+          <div class="tile-visual" aria-hidden="true">
+            <pre class="mini-code"><b>for</b> sheet <b>in</b> answer_sheets:
+    marks = claude.read(sheet)
+    save(sheet.roll_no, marks)</pre>
+            <p class="badge"><span>1st</span>88/100 · Make x Airtribe</p>
+          </div>
         </article>
 
-        <article class="case" data-modes="community" style="--c: var(--community)">
+        <article class="case tile-people" data-modes="community" style="--c: var(--community)">
           <p class="case-kind">5+ interns managed</p>
           <h3>People and community</h3>
           <p>I've managed 5+ interns and hired across teams, and I ran a finance community on Discord in the early 2020s.</p>
+          <div class="people mini-people" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </article>
       </div>
       <p class="principle">I build the system first, then run it at scale.</p>
     </section>
 
     <!-- EXPERIENCE -->
-    <section class="block" aria-labelledby="exp-title">
+    <section class="block" id="experience" aria-labelledby="exp-title">
       <h2 id="exp-title" class="block-title"><span class="asterisk" aria-hidden="true">✳</span>Experience</h2>
+
+      <p class="exp-group">Full-time</p>
+
+      <article class="entry" data-modes="gtm product">
+        <div class="entry-main">
+          <p class="when">Jul 2024 – now</p>
+          <div>
+            <span class="logo-chip co-logo" data-co-logo="streakcard" data-name="Streak" hidden></span>
+            <h3><a href="https://www.ycombinator.com/companies/national-finance-olympiad">Streak <span class="yc">YC W22</span><svg class="out"><use href="#out"/></svg></a></h3>
+            <p class="role-name">Founders' Office, Product &amp; Growth</p>
+            <p class="org-about">A Bengaluru fintech backed by Y Combinator (Winter 2022) and the team behind the National Finance Olympiad.</p>
+            <ul class="tags"><li style="--c: var(--gtm)">Growth &amp; GTM</li><li style="--c: var(--product)">Product</li></ul>
+          </div>
+        </div>
+        <details open>
+          <summary>What the work looks like<svg class="plus"><use href="#plus"/></svg></summary>
+          <div class="prose">
+            <p>I lead user outreach for the app waitlist and run customer interviews, curiosity-driven and non-leading, then feed what I hear back into product decisions. I joined as a Founders' Office Intern in May 2024 and moved to full time that July.</p>
+          </div>
+        </details>
+      </article>
 
       <article class="entry" data-modes="product gtm ops">
         <div class="entry-main">
           <p class="when">Jul 2024 – now</p>
           <div>
+            <span class="logo-chip co-logo" data-co-logo="nfo-logo" data-name="National Finance Olympiad" hidden></span>
             <h3><a href="https://www.nationalfinanceolympiad.com">National Finance Olympiad<svg class="out"><use href="#out"/></svg></a></h3>
             <p class="role-name">Founder's Office, Product &amp; GTM</p>
             <p class="org-about">A national online competition that builds practical financial skills in students from Grades 5 to 12 across India.</p>
@@ -201,26 +259,26 @@
           <summary>What the work looks like<svg class="plus"><use href="#plus"/></svg></summary>
           <div class="prose">
             <p>I built the CSR revenue vertical from scratch, ran an ₹80L+ project end to end last FY and am leading a ₹3Cr+ project this FY, with 100,000+ students reached across multiple projects. I run B2B and institutional partnerships, account expansion, vendor negotiations and logistics.</p>
-            <p>On the product side I write PRDs, coordinate feature builds, and own the WebEngage integration, funnel mapping and engagement journeys that drive retention, acquisition and revenue.</p>
+            <p>On the product side I write PRDs, coordinate feature builds, and own the WebEngage integration, funnel mapping and engagement journeys that drive retention, acquisition and revenue. I also hire and manage interns, 5+ so far, across teams.</p>
           </div>
         </details>
       </article>
 
+      <p class="exp-group">Internships &amp; early roles</p>
+
       <article class="entry" data-modes="gtm product">
         <div class="entry-main">
-          <p class="when">May 2024 – now</p>
+          <p class="when">May – Jun 2024</p>
           <div>
-            <h3><a href="https://www.ycombinator.com/companies/streak-2">Streak <span class="yc">YC W22</span><svg class="out"><use href="#out"/></svg></a></h3>
-            <p class="role-name">Founders' Office, Product &amp; Growth</p>
-            <p class="org-about">A Bengaluru fintech backed by Y Combinator (Winter 2022) and the team behind the National Finance Olympiad.</p>
+            <span class="logo-chip co-logo" data-co-logo="streakcard" data-name="Streak" hidden></span>
+            <h3><a href="https://www.ycombinator.com/companies/national-finance-olympiad">Streak <span class="yc">YC W22</span><svg class="out"><use href="#out"/></svg></a></h3>
+            <p class="role-name">Founders' Office Intern</p>
             <ul class="tags"><li style="--c: var(--gtm)">Growth &amp; GTM</li><li style="--c: var(--product)">Product</li></ul>
           </div>
         </div>
-        <details open>
-          <summary>What the work looks like<svg class="plus"><use href="#plus"/></svg></summary>
-          <div class="prose">
-            <p>I lead user outreach for the app waitlist and run customer interviews, curiosity-driven and non-leading, then feed what I hear back into product decisions. I started as a Founders' Office Intern in May 2024 and joined full time that July.</p>
-          </div>
+        <details>
+          <summary>What the work looked like<svg class="plus"><use href="#plus"/></svg></summary>
+          <div class="prose"><p>I ran waitlist outreach and customer interviews to support the early launch of Streak's app.</p></div>
         </details>
       </article>
 
@@ -236,7 +294,7 @@
         </div>
         <details>
           <summary>What the work looked like<svg class="plus"><use href="#plus"/></svg></summary>
-          <div class="prose"><p>I grew the community and worked out ways to raise engagement across members.</p></div>
+          <div class="prose"><p>I worked on growing the community, strategising ways to improve engagement and development across all its members.</p></div>
         </details>
       </article>
 
@@ -245,14 +303,14 @@
           <p class="when">May – Aug 2021</p>
           <div>
             <h3><a href="https://futwork.com">Futwork<svg class="out"><use href="#out"/></svg></a></h3>
-            <p class="role-name">Inside Sales Specialist</p>
+            <p class="role-name">Inside Sales Specialist, internship</p>
             <p class="org-about">An Indian tele-calling platform for businesses, now building voice AI for customer support.</p>
             <ul class="tags"><li style="--c: var(--gtm)">Growth &amp; GTM</li></ul>
           </div>
         </div>
         <details>
           <summary>What the work looked like<svg class="plus"><use href="#plus"/></svg></summary>
-          <div class="prose"><p>I took up tele-calling to build communication skills and was named Super Telecaller for 1,000 minutes of connected calls in a single week.</p></div>
+          <div class="prose"><p>I took up tele-calling to build communication skills and was named Super Tele-caller for 1,000 minutes of connected calls in a single week.</p></div>
         </details>
       </article>
       <p class="principle">I pick up new domains fast and orient around outcomes, not job descriptions.</p>
@@ -262,22 +320,6 @@
     <section class="block" id="projects" aria-labelledby="proj-title">
       <h2 id="proj-title" class="block-title"><span class="asterisk" aria-hidden="true">✳</span>Things I've built</h2>
       <div class="projects">
-
-        <article class="project project-wide" data-modes="build ops" style="--c: var(--community)">
-          <div class="panel">
-            <div class="mock ocr" aria-hidden="true">
-              <div class="sheet"><i></i><i></i><i></i><i></i><i></i><b></b></div>
-              <svg viewBox="0 0 40 12"><path d="M1 6h36M31 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <ul><li>Roll number read</li><li>Answers marked</li><li>Score saved</li></ul>
-            </div>
-          </div>
-          <div>
-            <p class="kind">AI operations at NFO</p>
-            <h3>Answer-sheet OCR pipeline</h3>
-            <p>I built and scaled a Claude OCR pipeline that reads and processes thousands of National Finance Olympiad answer sheets every day.</p>
-            <ul class="tags"><li style="--c: var(--build)">Build</li><li style="--c: var(--ops)">Partnerships &amp; ops</li></ul>
-          </div>
-        </article>
 
         <article class="project" data-modes="design build product" style="--c: var(--design)">
           <div class="panel">
@@ -295,6 +337,7 @@
           <h3><a href="https://github.com/ayussshhhh/Sahej">Sahej<svg class="out"><use href="#out"/></svg></a></h3>
           <p>An offline-first personal library. Save links from anywhere, even without a connection, and organise them with categories, tags, folders and private notes. <span lang="hi">सहेजना</span> means to keep something safely, with care.</p>
           <ul class="tags"><li style="--c: var(--design)">Design</li><li style="--c: var(--build)">Build</li><li style="--c: var(--product)">Product</li></ul>
+          <a class="proof" href="https://github.com/ayussshhhh/Sahej">See the code on GitHub<svg class="out"><use href="#out"/></svg></a>
           <details>
             <summary>Behind the build<svg class="plus"><use href="#plus"/></svg></summary>
             <ul class="facts">
@@ -333,6 +376,7 @@
           <h3><a href="https://github.com/ayussshhhh/EventOps.AI">EventOps.AI<svg class="out"><use href="#out"/></svg></a></h3>
           <p>An AI Event Planning Agent: one form in, a complete event workspace out in under two minutes. It tied 1st, scoring 88/100, at the Make x Airtribe AI Agents Hackathon.</p>
           <ul class="tags"><li style="--c: var(--build)">Build</li><li style="--c: var(--ops)">Partnerships &amp; ops</li></ul>
+          <a class="proof" href="https://github.com/ayussshhhh/EventOps.AI">See the code on GitHub<svg class="out"><use href="#out"/></svg></a>
           <details>
             <summary>Behind the build<svg class="plus"><use href="#plus"/></svg></summary>
             <ul class="facts">
@@ -341,25 +385,6 @@
               <li>Nine parallel steps then build the workspace across Google Docs, Sheets, Calendar, Gmail, Notion and Slack.</li>
             </ul>
           </details>
-        </article>
-
-        <article class="project" data-modes="build" style="--c: var(--build)">
-          <div class="panel">
-            <svg class="mock detect" viewBox="40 62 240 150" aria-hidden="true">
-              <line x1="50" y1="176" x2="270" y2="176" class="floor"/>
-              <g class="figure" fill="none" stroke-width="5" stroke-linecap="round">
-                <circle cx="118" cy="150" r="13"/>
-                <path d="M131 154 L 205 166 M160 158 L 150 128 M160 158 L 176 132 M205 166 L 240 150 M205 166 L 246 174"/>
-              </g>
-              <rect x="94" y="116" width="166" height="66" rx="4" class="bbox"/>
-              <rect x="94" y="96" width="108" height="20" rx="3" class="bbox-tag"/>
-              <text x="102" y="110" class="bbox-t">fall detected</text>
-            </svg>
-          </div>
-          <p class="kind">Research paper</p>
-          <h3>Efficient Fall Detection for the Elderly using YOLO</h3>
-          <p>Published research on spotting falls among elderly people in real time with YOLO object detection, so help can arrive sooner.</p>
-          <ul class="tags"><li style="--c: var(--build)">Build</li></ul>
         </article>
 
         <article class="project" data-modes="build design product" style="--c: var(--gtm)">
@@ -372,6 +397,7 @@
           <h3><a href="https://github.com/ayussshhhh/Wardrobe-Wizard">Wardrobe Wizard<svg class="out"><use href="#out"/></svg></a></h3>
           <p>Photograph and catalogue your clothes, see what you already own before buying more, and pass on what you don't wear.</p>
           <ul class="tags"><li style="--c: var(--build)">Build</li><li style="--c: var(--design)">Design</li><li style="--c: var(--product)">Product</li></ul>
+          <a class="proof" href="https://github.com/ayussshhhh/Wardrobe-Wizard">See the code on GitHub<svg class="out"><use href="#out"/></svg></a>
           <details>
             <summary>Behind the build<svg class="plus"><use href="#plus"/></svg></summary>
             <ul class="facts">
@@ -381,8 +407,33 @@
             </ul>
           </details>
         </article>
+
+        <article class="project" data-modes="build ops" style="--c: var(--community)">
+          <div class="panel">
+            <div class="mock ocr" aria-hidden="true">
+              <div class="sheet"><i></i><i></i><i></i><i></i><i></i><b></b></div>
+              <svg viewBox="0 0 40 12"><path d="M1 6h36M31 1l6 5-6 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <ul><li>Roll number read</li><li>Answers marked</li><li>Score saved</li></ul>
+            </div>
+          </div>
+          <p class="kind">AI operations at NFO</p>
+          <h3>Answer-sheet OCR pipeline</h3>
+          <p>I built and scaled a Claude OCR pipeline that reads and processes thousands of National Finance Olympiad answer sheets every day.</p>
+          <ul class="tags"><li style="--c: var(--build)">Build</li><li style="--c: var(--ops)">Partnerships &amp; ops</li></ul>
+        </article>
       </div>
       <p class="principle">If I can prototype it myself, I do, before asking anyone else to.</p>
+    </section>
+
+    <!-- PAPERS -->
+    <section class="block" aria-labelledby="pap-title">
+      <h2 id="pap-title" class="block-title"><span class="asterisk" aria-hidden="true">✳</span>Published papers</h2>
+      <ul class="rows">
+        <li class="row" data-modes="build" style="--c: var(--build)">
+          <span class="when">Research paper</span>
+          <div><h3>Efficient Fall Detection for the Elderly using YOLO</h3><p>Published research on spotting falls among elderly people in real time with YOLO object detection, so help can arrive sooner.</p></div>
+        </li>
+      </ul>
     </section>
 
     <!-- COMMUNITY -->
@@ -395,11 +446,11 @@
         </li>
         <li class="row" data-modes="community">
           <span class="when">Apr 2025 – now</span>
-          <div><h3><a href="https://www.linkedin.com/company/founders-office-club/">Founder's Office Club<svg class="out"><use href="#out"/></svg></a></h3><p>Member. India's community for people in founder's office, chief of staff and EIR roles.</p></div>
+          <div><h3><a href="https://foccommunity.com/">Founder's Office Club<svg class="out"><use href="#out"/></svg></a></h3><p>Member. India's community for people in founder's office, chief of staff and EIR roles.</p></div>
         </li>
         <li class="row" data-modes="build community">
           <span class="when">Nov 2021 – May 2024</span>
-          <div><h3>Google Developer Student Clubs, CHRIST University</h3><p>Member, then Blockchain Developer on the core team, then Blockchain Developer Lead. Ran a webinar on blockchain technology for the chapter.</p></div>
+          <div><h3><a href="https://gdg.community.dev/">Google Developer Student Clubs, CHRIST University<svg class="out"><use href="#out"/></svg></a></h3><p>Member, then Blockchain Developer on the core team, then Blockchain Developer Lead. Ran a webinar on blockchain technology for the chapter.</p></div>
         </li>
         <li class="row" data-modes="build community">
           <span class="when">Aug 2021 – May 2024</span>
@@ -407,7 +458,7 @@
         </li>
         <li class="row" data-modes="ops community">
           <span class="when">Mar 2019 – Apr 2020</span>
-          <div><h3>N.H. Goel World School, Raipur</h3><p>House Captain of Karma House. Led the team through sports day, inter-house and inter-school competitions and MUNs.</p></div>
+          <div><h3><a href="https://nhgoel.com/">N.H. Goel World School, Raipur<svg class="out"><use href="#out"/></svg></a></h3><p>House Captain of Karma House. Led the team through sports day, inter-house and inter-school competitions and MUNs.</p></div>
         </li>
       </ul>
     </section>
@@ -475,6 +526,12 @@
     <p>© <span id="year">2026</span> Ayush Singhania</p>
     <p>Designed and built by hand. No tracking.</p>
   </footer>
+
+  <div class="lens-pill" data-lens-pill hidden role="status" aria-live="polite">
+    <span data-lens-text></span>
+    <button type="button" data-lens-jump>Jump to first</button>
+    <button type="button" data-lens-clear>Clear</button>
+  </div>
 
   <script src="script.js" defer></script>
 </body>
