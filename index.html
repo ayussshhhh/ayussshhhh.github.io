@@ -6,7 +6,7 @@
   <title>Ayush Singhania</title>
   <meta name="description" content="Ayush Singhania is a generalist operator in the Founder's Office at Streak (YC W22) and the National Finance Olympiad. He builds systems, relationships and communities from scratch, then runs them at scale.">
   <meta name="theme-color" content="#000000">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="canonical" href="https://ayussshhhh.github.io/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ayush Singhania">
@@ -27,8 +27,8 @@
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Geist:wght@400;500;600&family=Caveat:wght@500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Bengali:wght@400&display=swap" rel="stylesheet">
-  <script>document.documentElement.classList.add("js")</script>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400..600;1,400..600&family=DM+Sans:wght@400;500;600&family=Caveat:wght@500;600&family=Noto+Sans+Devanagari:wght@400;500&family=Noto+Sans+Bengali:wght@400&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");try{document.documentElement.dataset.theme=localStorage.getItem("theme")||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -51,6 +51,7 @@
       <a href="#projects">Builds</a>
       <a href="#contact">Contact<svg class="out"><use href="#out"/></svg></a>
     </nav>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" aria-pressed="false"><svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg><svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5 8.5 8.5 0 1 0 20.5 14.2Z"/></svg></button>
   </header>
 
   <div class="progress" aria-hidden="true"></div>
@@ -64,6 +65,7 @@
         <h1 class="greet"><span data-greeting>Hello!</span> I'm <span class="me">Ayush<svg class="scribble" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 14 C 50 4, 120 4, 197 10" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>.</h1>
         <p class="hero-sub">A generalist operator in the Founder's Office.</p>
         <p class="hero-body">At the <a class="inline" href="https://www.nationalfinanceolympiad.com">National Finance Olympiad</a> (<a class="inline yc" href="https://www.ycombinator.com/companies/national-finance-olympiad">YC W22</a>), I build systems, relationships and communities from scratch, then run them at scale.</p>
+        <p class="hero-ask">Looking for a founder's office role at an early-stage AI company. Bengaluru, open to remote.</p>
         <div class="hero-actions">
           <a class="btn" href="#work">See the work</a>
           <span class="divider" aria-hidden="true"></span>
@@ -167,25 +169,24 @@
           <p class="case-kind">About 2 years in partnerships</p>
           <h3>B2B Partnerships and Growth</h3>
           <p>I work with schools, publishers and financial institutions to bring financial education to more people. I’ve worked on a joint publication with Oxford University Press, a financial literacy programme for students with Karur Vysya Bank, investor awareness initiatives with Mirae Asset Mutual Fund, and webinars and workshops with Motilal Oswal.</p>
-          <h4>CSR partnerships</h4>
-          <p>I built our CSR business from scratch. I run projects from the first partner conversation through delivery, working with partners including Nuvama Group and Nomura Holdings.</p>
+          <h4>Expanding B2B into CSR</h4>
+          <p>I explored CSR as a new vertical within B2B partnerships, taking projects from the first partner conversation through delivery. An initial ₹80L+ project grew into a ₹3.2Cr+ engagement, with more than 2 lakh beneficiaries reached across partners.</p>
           <dl class="figures">
-            <div><dt>₹80L+</dt><dd>project run end to end last FY</dd></div>
-            <div><dt>₹3Cr+</dt><dd>project I'm leading this FY</dd></div>
-            <div><dt>100,000+</dt><dd>students reached across multiple projects, including 26,000 in government schools across 3 states with NFO x Nuvama</dd></div>
+            <div><dt>₹80L+</dt><dd>initial project in the first year</dd></div>
+            <div><dt>₹3.2Cr+</dt><dd>scaled project</dd></div>
+            <div><dt>200,000+</dt><dd>beneficiaries reached across partners</dd></div>
           </dl>
-          <ul class="tags"><li style="--c: var(--ops)">Partnerships &amp; ops</li><li style="--c: var(--gtm)">Growth &amp; GTM</li></ul>
         </article>
 
         <article class="case tile-partners" data-modes="ops gtm" style="--c: var(--gtm)">
-          <p class="case-kind">Brands I've built programmes with</p>
+          <p class="case-kind">Partnerships with</p>
           <ul class="logos">
-            <li data-logo="oxford-university-press" data-name="Oxford University Press"><a class="logo-link" href="https://global.oup.com/" target="_blank" rel="noopener"><span class="logo-name">Oxford University Press</span><small>Joint publication</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
-            <li data-logo="karur-vysya-bank" data-name="Karur Vysya Bank"><a class="logo-link" href="https://www.kvb.bank.in/" target="_blank" rel="noopener"><span class="logo-name">Karur Vysya Bank</span><small>Student programme</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
-            <li data-logo="mirae-asset" data-name="Mirae Asset Mutual Fund"><a class="logo-link" href="https://www.miraeassetmf.co.in/" target="_blank" rel="noopener"><span class="logo-name">Mirae Asset Mutual Fund</span><small>Investor awareness</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
-            <li data-logo="motilal-oswal" data-name="Motilal Oswal"><a class="logo-link" href="https://www.motilaloswal.com/" target="_blank" rel="noopener"><span class="logo-name">Motilal Oswal</span><small>Webinars and workshops</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
-            <li data-logo="nuvama" data-name="Nuvama Group"><a class="logo-link" href="https://www.nuvama.com/" target="_blank" rel="noopener"><span class="logo-name">Nuvama Group</span><small>CSR partner</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
-            <li data-logo="nomura" data-name="Nomura Holdings"><a class="logo-link" href="https://www.nomuraholdings.com/" target="_blank" rel="noopener"><span class="logo-name">Nomura Holdings</span><small>CSR partner</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="oxford-university-press" data-name="Oxford University Press"><div class="logo-link"><span class="logo-name">Oxford University Press</span><small>Joint publication</small></div></li>
+            <li data-logo="karur-vysya-bank" data-name="Karur Vysya Bank"><a class="logo-link" href="https://www.kvb.bank.in/docs/press-release-kvb-joins-national-finance-olympiad.pdf" target="_blank" rel="noopener"><span class="logo-name">Karur Vysya Bank</span><small>Student programme</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="mirae-asset" data-name="Mirae Asset Mutual Fund"><a class="logo-link" href="https://www.business-standard.com/content/press-releases-ani/this-republic-day-national-finance-olympiad-partners-with-mirae-asset-mutual-fund-to-advance-financial-education-for-parents-across-india-126012300746_1.html" target="_blank" rel="noopener"><span class="logo-name">Mirae Asset Mutual Fund</span><small>Investor awareness</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="motilal-oswal" data-name="Motilal Oswal"><a class="logo-link" href="https://lnkd.in/p/dxhPHXQS" target="_blank" rel="noopener"><span class="logo-name">Motilal Oswal</span><small>Webinars and workshops</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="nuvama" data-name="Nuvama Group"><a class="logo-link" href="https://www.business-standard.com/content/press-releases-ani/nuvama-partners-with-national-finance-olympiad-to-deliver-large-scale-financial-literacy-program-for-government-school-students-126032000540_1.html" target="_blank" rel="noopener"><span class="logo-name">Nuvama Group</span><small>CSR partner</small><svg class="out" aria-hidden="true"><use href="#out"/></svg></a></li>
+            <li data-logo="nomura" data-name="Nomura Holdings"><div class="logo-link"><span class="logo-name">Nomura Holdings</span><small>CSR partner</small></div></li>
           </ul>
         </article>
 
@@ -225,10 +226,10 @@
         </article>
 
         <article class="case tile-people" data-modes="community" style="--c: var(--community)">
-          <p class="case-kind">5+ interns managed</p>
+          <p class="case-kind">Hiring and community</p>
           <h3>People and community</h3>
           <p>I've managed 5+ interns and hired across teams, and I ran a finance community on Discord in the early 2020s.</p>
-          <div class="people mini-people" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p class="tile-fig"><b>5+</b><span>interns managed, plus hires across teams</span></p>
         </article>
       </div>
       <p class="principle">I build the system first, then run it at scale.</p>
@@ -254,7 +255,8 @@
         <details open>
           <summary>What the work looks like<svg class="plus"><use href="#plus"/></svg></summary>
           <div class="prose">
-            <p>I lead user outreach for the app waitlist and run customer interviews, curiosity-driven and non-leading, then feed what I hear back into product decisions. I joined as a Founders' Office Intern in May 2024 and moved to full time that July.</p>
+            <p>I joined as a Founders' Office Intern in May 2024 and moved full time that July. I own GTM and growth for the app, turning Olympiad interest into customer conversations and sign-ups. I speak with prospective users, work to improve conversion, and grow the waitlist.</p>
+            <p>I run customer interviews to understand what draws people to the app and what they need from it. I turn those insights into feature priorities and PRDs, working with the team to shape the product and improve conversion.</p>
           </div>
         </details>
       </article>
@@ -273,7 +275,7 @@
         <details open>
           <summary>What the work looks like<svg class="plus"><use href="#plus"/></svg></summary>
           <div class="prose">
-            <p>I built the CSR revenue vertical from scratch, ran an ₹80L+ project end to end last FY and am leading a ₹3Cr+ project this FY, with 100,000+ students reached across multiple projects. I run B2B and institutional partnerships, account expansion, vendor negotiations and logistics.</p>
+            <p>I run B2B and institutional partnerships, account expansion, vendor negotiations and logistics. I explored CSR as a new partnership vertical, growing an initial ₹80L+ project into a ₹3.2Cr+ engagement and reaching more than 2 lakh beneficiaries across partners.</p>
             <p>On the product side I write PRDs, coordinate feature builds, and own the WebEngage integration, funnel mapping and engagement journeys that drive retention, acquisition and revenue. I also hire and manage interns, 5+ so far, across teams.</p>
           </div>
         </details>
@@ -502,7 +504,7 @@
           <p>Outside work I follow Indian and US markets, do my own research, and build AI agents and research automations for myself. Startups are the obsession, and that chaos is where I do my best thinking.</p>
           <div class="headed">
             <p class="note">where I'm headed</p>
-            <p>Long term, I want to be an operator within the VC/PE ecosystem, connecting founders to the right people and helping them build scalable systems. Real operating experience comes first, so I can help founders build rather than analyse from the outside. I'm writing my own playbook along the way.</p>
+            <p>I want to operate first, and only ever invest from the inside. Real operating experience comes first, so I can help founders build rather than analyse from the outside. I'm writing my own playbook along the way.</p>
           </div>
         </div>
         <dl class="facts-card">

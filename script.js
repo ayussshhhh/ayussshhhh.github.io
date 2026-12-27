@@ -1,5 +1,25 @@
 document.getElementById("year").textContent = new Date().getFullYear();
 
+/* ---------- appearance ---------- */
+(function theme() {
+  const button = document.querySelector("[data-theme-toggle]");
+  if (!button) return;
+  const root = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  function update() {
+    const light = root.dataset.theme === "light";
+    button.setAttribute("aria-pressed", String(light));
+    button.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} mode`);
+    if (meta) meta.content = light ? "#f6f3ec" : "#000000";
+  }
+  button.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    try { localStorage.setItem("theme", root.dataset.theme); } catch (e) { /* storage can be unavailable */ }
+    update();
+  });
+  update();
+})();
+
 /* ---------- Bengaluru clock + greeting ---------- */
 (function clock() {
   const short = document.querySelector("[data-clock]");
@@ -255,24 +275,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
   }
   if (reduce || !("IntersectionObserver" in window)) return;
 
-  // count-up for the flagship figures, e.g. "₹80L+", "100,000+"
-  function countUp(el) {
-    const m = el.textContent.match(/^(\D*)([\d,]+)(.*)$/);
-    if (!m) return;
-    const [, pre, num, post] = m;
-    const target = parseInt(num.replace(/,/g, ""), 10);
-    const withCommas = num.includes(",");
-    const t0 = performance.now(), dur = 1400;
-    el.style.minWidth = el.offsetWidth + "px"; // hold the width so nothing jumps
-    (function frame(now) {
-      const k = Math.min(1, (now - t0) / dur);
-      const v = Math.round(target * (1 - Math.pow(1 - k, 3)));
-      el.textContent = pre + (withCommas ? v.toLocaleString("en-IN") : v) + post;
-      if (k < 1) requestAnimationFrame(frame);
-      else el.textContent = pre + num + post;
-    })(t0);
-  }
-
   // scroll reveal, staggered within each group
   const targets = document.querySelectorAll(
     ".block-title, .case, .entry, .project, .row, .toolkit > div, .principle, .about-lead, .facts-card, .contact > *"
@@ -281,7 +283,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
     entries.forEach((e) => {
       if (!e.isIntersecting) return;
       e.target.classList.add("in");
-      e.target.querySelectorAll?.(".figures dt").forEach(countUp);
       io.unobserve(e.target);
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
