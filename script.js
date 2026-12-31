@@ -8,9 +8,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const meta = document.querySelector('meta[name="theme-color"]');
   function update() {
     const light = root.dataset.theme === "light";
-    button.setAttribute("aria-pressed", String(light));
     button.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} mode`);
-    if (meta) meta.content = light ? "#f6f3ec" : "#000000";
+    if (meta) meta.content = light ? "#F5F0E6" : "#000000";
   }
   button.addEventListener("click", () => {
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
@@ -85,7 +84,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       const c = cards[idx];
       const p0 = pose[Math.min(depth, pose.length - 1)];
       // tighter fan on narrow screens so cards stay inside the page
-      const k = window.innerWidth < 960 ? 0.5 : 1;
+      const k = window.innerWidth <= 960 ? 0.5 : 1;
       const p = { r: p0.r * k, x: p0.x * k, y: p0.y };
       c.style.zIndex = String(cards.length - depth);
       c.style.transform = `translate(${p.x}px, ${p.y}px) rotate(${p.r}deg)`;
@@ -105,7 +104,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     busy = true;
     const topIdx = order[0];
     const top = cards[topIdx];
-    const far = window.innerWidth < 960 ? 45 : 120;
+    const far = window.innerWidth <= 960 ? 45 : 120;
     top.style.transform = `translate(${dir * far}%, -12px) rotate(${dir * 12}deg)`;
     top.style.opacity = "0";
     setTimeout(() => {
@@ -205,7 +204,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (!pill) return;
     pill.hidden = mode === "all";
     if (mode !== "all") {
-      text.textContent = `${matches.length} highlighted: ${chip.textContent.trim()}`;
+      text.textContent = `${matches.length} lit: ${chip.textContent.trim()}`;
       jump.textContent = "Jump to first";
     }
   }
@@ -213,7 +212,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
   jump && jump.addEventListener("click", () => {
     if (!matches.length) return;
     cursor = (cursor + 1) % matches.length;
-    matches[cursor].scrollIntoView({ behavior: "smooth", block: "center" });
+    matches[cursor].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
     jump.textContent = matches.length > 1 ? "Next" : "Jump to first";
   });
   clear && clear.addEventListener("click", () => apply("all"));
@@ -231,7 +230,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
     const tryExt = (exts) => {
       if (!exts.length) return;
       const img = new Image();
-      img.alt = name;
+      img.alt = "";
       img.onload = () => {
         const chip = document.createElement("span");
         chip.className = "logo-chip";
@@ -241,7 +240,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       img.onerror = () => tryExt(exts.slice(1));
       img.src = `logos/${slug}.${exts[0]}`;
     };
-    tryExt(["svg", "png", "webp", "jpg", "jpeg"]);
+    tryExt(({ "mirae-asset": ["jpg"], "motilal-oswal": ["webp"], nuvama: ["svg"], streakcard: ["jpeg"] })[slug] || ["png", "svg", "webp", "jpg", "jpeg"]);
   }
   // partner wall cards
   document.querySelectorAll("[data-logo]").forEach((li) => {
@@ -277,7 +276,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
   // scroll reveal, staggered within each group
   const targets = document.querySelectorAll(
-    ".block-title, .case, .entry, .project, .row, .toolkit > div, .principle, .about-lead, .facts-card, .contact > *"
+    ".block-title, .case, .entry, .project, .row, .tk-group, .principle, .about-lead, .facts-card, .contact > *"
   );
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => {
@@ -304,4 +303,150 @@ document.getElementById("year").textContent = new Date().getFullYear();
     host.style.setProperty("--mx", e.clientX - r.left + "px");
     host.style.setProperty("--my", e.clientY - r.top + "px");
   }, { passive: true });
+})();
+
+document.querySelectorAll("[data-marquee-toggle]").forEach((b) => b.addEventListener("click", () => {
+  const paused = b.closest(".strip").classList.toggle("is-paused");
+  b.textContent = paused ? "Play" : "Pause";
+  b.setAttribute("aria-label", (paused ? "Play" : "Pause") + " partner logos");
+}));
+
+/* ---------- toolkit: brand glyphs replace monograms; groups open into their detail view ---------- */
+(function tools() {
+  const section = document.querySelector("[data-tools]");
+  if (!section) return;
+  section.querySelectorAll(".tk-chips").forEach((list) => {
+    const kids = [...list.children];
+    list.style.setProperty("--count", String(kids.length));
+    kids.forEach((chip, i) => chip.style.setProperty("--n", String(i)));
+  });
+  section.querySelectorAll(".tk-chip[data-src]").forEach((chip) => {
+    const img = new Image();
+    img.alt = ""; img.decoding = "async";
+    img.onload = () => { chip.querySelector(".tk-disc").appendChild(img); chip.classList.add("has-img"); };
+    img.src = `logos/tools/color/${chip.dataset.src}`;
+  });
+  section.querySelectorAll(".tk-chip[data-icon]:not([data-src])").forEach((chip) => {
+    const src = `logos/tools/${chip.dataset.icon}.svg`;
+    const probe = new Image();
+    probe.onload = () => { chip.style.setProperty("--i", `url("${src}")`); chip.classList.add("has-icon"); };
+    probe.src = src;
+  });
+  section.querySelectorAll(".tk-group").forEach((group) => {
+    const pill = group.querySelector(".tk-pill");
+    const set = (open) => { group.classList.toggle("is-open", open); pill.setAttribute("aria-expanded", String(open)); };
+    pill.addEventListener("click", () => set(!group.classList.contains("is-open")));
+    group.querySelector(".tk-chips").addEventListener("click", () => set(true));
+  });
+  const btn = section.querySelector("[data-tools-pause]");
+  btn && btn.addEventListener("click", () => {
+    const paused = section.classList.toggle("is-paused");
+    btn.textContent = paused ? "Play" : "Pause";
+    btn.setAttribute("aria-label", (paused ? "Play" : "Pause") + " toolkit animation");
+  });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([e]) => section.classList.toggle("in-view", e.isIntersecting)).observe(section);
+  } else section.classList.add("in-view");
+})();
+
+/* ---------- one-time intro: loader, then hero, then a shower of tool logos ---------- */
+(function intro() {
+  const root = document.documentElement;
+  const loader = document.querySelector("[data-loader]");
+  const replay = document.querySelector("[data-intro-replay]");
+  if (!loader) return;
+  let rain = null, timers = [];
+  const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+  const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+
+  function stopRain(now) {
+    if (!rain) return;
+    const r = rain; rain = null;
+    if (now) { r.remove(); return; }
+    r.classList.add("is-gone");
+    setTimeout(() => r.remove(), 320);
+  }
+
+  function startRain() {
+    const hype = ["#tk-ai", "#tk-agents"];
+    const chips = [...document.querySelectorAll("#tools .tk-chip[data-icon], #tools .tk-chip[data-src]")].filter((c) => hype.some((s) => c.closest(s)) || ["n8n", "Make.com", "Open Design"].includes(c.querySelector(".tk-name").firstChild.textContent));
+    if (!chips.length) return;
+    const n = Math.min(chips.length, window.innerWidth < 600 ? 6 : 12);
+    const picks = chips.map((c) => [Math.random(), c]).sort((a, b) => a[0] - b[0]).slice(0, n).map((p) => p[1]);
+    const sizes = [40, 48, 56];
+    rain = document.createElement("div");
+    rain.className = "shower";
+    rain.setAttribute("aria-hidden", "true");
+    picks.forEach((chip, i) => {
+      const drop = document.createElement("span");
+      const s = drop.style;
+      drop.className = "drop";
+      s.setProperty("--x", ((i + 0.2 + Math.random() * 0.6) / n * 100).toFixed(2) + "vw");
+      s.setProperty("--dx", (Math.random() * 16 - 8).toFixed(1) + "vw");
+      s.setProperty("--r", Math.round(Math.random() * 240 - 120) + "deg");
+      s.setProperty("--dur", (2 + Math.random()).toFixed(2) + "s");
+      s.setProperty("--delay", (Math.random() * 1.2).toFixed(2) + "s");
+      s.setProperty("--z", sizes[i % 3] + "px");
+      const b = chip.style.getPropertyValue("--b").trim();
+      if (b) s.setProperty("--b", b);
+      if (chip.dataset.src) {
+        const img = new Image();
+        img.alt = "";
+        img.src = `logos/tools/color/${chip.dataset.src}`;
+        drop.appendChild(img);
+        if (chip.classList.contains("tk-tile")) drop.classList.add("tile");
+      } else {
+        s.setProperty("--i", `url("logos/tools/${chip.dataset.icon}.svg")`);
+      }
+      rain.appendChild(drop);
+    });
+    document.body.appendChild(rain);
+    later(() => stopRain(false), 4400);
+  }
+
+  const SKIP = ["keydown", "pointerdown", "wheel", "touchmove"];
+  const onSkip = () => skip();
+  const listen = (on) => SKIP.forEach((t) => window[on ? "addEventListener" : "removeEventListener"](t, onSkip, { passive: true }));
+
+  function skip() {
+    if (!root.classList.contains("intro") || root.classList.contains("intro-out")) return;
+    clearTimers();
+    root.classList.add("intro-skip", "intro-out");
+    listen(false);
+  }
+
+  function run() {
+    listen(true);
+    let done = false;
+    const afterLoader = () => {
+      if (done || root.classList.contains("intro-skip")) return;
+      done = true;
+      listen(false);
+      root.classList.add("intro-out");
+      if (!root.classList.contains("intro-calm")) later(startRain, 600);
+    };
+    later(afterLoader, root.classList.contains("intro-calm") ? 1900 : 2600);
+  }
+
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape") stopRain(false); });
+  window.addEventListener("pointerdown", () => stopRain(false), { passive: true });
+
+  const heroBits = () => document.querySelectorAll(".hero-text > *, .scribble path, .deck-wrap, .site-header");
+  function play() {
+    clearTimers();
+    stopRain(true);
+    root.classList.remove("intro", "intro-out", "intro-skip");
+    heroBits().forEach((el) => { el.style.animation = "none"; });
+    void root.offsetWidth;
+    heroBits().forEach((el) => { el.style.animation = ""; });
+    root.classList.add("intro");
+    window.scrollTo({ top: 0, behavior: "instant" });
+    run();
+  }
+
+  if (replay) {
+    replay.hidden = false;
+    replay.addEventListener("click", play);
+  }
+  if (root.classList.contains("intro")) run();
 })();
